@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A rank beyond the number of gaps has no witness. The domain includes equality in the multiplicity bound. The largest gap belongs to the larger-gap set for ranks at least four, so the doubling test includes equality with that largest gap.",
+      "clause": "type-a-eligibility-and-count",
+      "conclusion": "The counted set is exactly the natural-domain family with the type (A) obstruction. A semigroup with both named obstructions contributes once.",
+      "definitions": "The finite complement guard and its exact cardinality give genus $g$. The larger-gap set is a subset of that finite complement. Its cardinality plus one equals $k$, so the selected gap is exactly $F_k$ and the larger-gap set is $A_k$. Type (A) tests membership of $2F_k$ in that set.",
+      "dependencies": "Section 2 defines numerical semigroup, genus and multiplicity. Definition 2.2 fixes decreasing gap order and the swap. Lemma 2.3(4) and the paragraph following it fix the natural domain. Proposition 3.3 and the paragraph following it identify the obstruction.",
+      "hypotheses": "The rank must satisfy $1\\le k\\le g$. Exactly $m-1$ gaps lie below the least positive member $m$, and $m$ belongs to $S$. Hence exactly $g-m+1$ gaps lie above $m$. Having at least $k$ of them is equivalent to $m+k\\le g+1$, or $F_k>m$. On this domain $2F_k>m$, so the named obstruction agrees with failure of the doubling condition for the swapped set.",
+      "nonvacuity": "The submonoid with members 0, 3, 6 and all integers at least 9 is closed under addition, since 3 + 3 = 6 and the other sums of two positive members are at least 9. Its gaps are 1, 2, 4, 5, 7 and 8. At genus 6 and rank 4 its multiplicity is 3, the fourth-largest gap is 4, and twice that gap is 8. It meets the domain bound at equality and has a type (A) failure.",
+      "quantifiers": "For fixed natural genus and rank, the family ranges over additive submonoids of the nonnegative integers. The natural multiplicity witness is least among positive members. The natural gap witness is uniquely specified by the exact number of larger gaps.",
+      "scope_and_credit": "The named definitions and obstruction are from Serradilla-Merinero's v1 paper. Both stored locales use that same family and preserve his attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty families have count zero, including genus zero, where the right side also vanishes. Genus equal to the rank or one greater is empty by the multiplicity tests above. If $2F_k=F$, the midpoint case in the proof still reconstructs the gap set. Indices larger than $2g$ contribute zero.",
+      "clause": "fixed-rank-polynomial-bound",
+      "conclusion": "Reflecting each member of $S$ in $[0,F]$ by $s\\mapsto F-s$ injects $F+1-g$ members into the $g$ gaps, so $F\\le 2g-1$. Since $2F_k$ is a gap, $2F_k\\le F$. The gaps strictly above $F/2$ are among the $k-1$ gaps above $F_k$ and include $F$. Let $H$ be the other high gaps, with $j=|H|\\le k-2$. The reflections of the positive members strictly below $F/2$ form a subset $B$ of $H$. The triple $(F,H,B)$ recovers the gap set. The high gaps are $H$ and $F$, the low positive members are recovered by reflection, an integral midpoint is a gap by closure, and zero and all integers above $F$ are members. The encoding is injective. There are at most $2g$ choices of $F$, at most $\\binom{2g}{j}$ choices of $H$, and $2^j$ choices of $B$ for each $H$. This gives the frozen bound and proves that the counted family is finite. For fixed rank the binomial coefficients agree with the falling-factorial polynomials divided by the corresponding factorials, including the zero convention. The largest index contributes a positive leading term of degree one less than the rank.",
+      "definitions": "Finset.range applied to $k-1$ lists the natural integers from zero through $k-2$. Nat.choose gives the binomial coefficient, and the weight $2^j$ counts the subsets of a $j$-element set.",
+      "dependencies": "Question 8.2 and Remark 7.3(1) supply the question and its upper-bound interpretation. Proof.md proves the displayed inequality and separately derives $g=\\lfloor F/2\\rfloor+1+|H|-|B|$, which limits the possible $F$ to at most $2(k-1)$ values and gives the stronger $O_k(g^{k-2})$ bound in writing. Solution.submission.lean imports Target and exports wishpool_solution with type wishpool_target_prop. Its source follows the finite encoding argument and differs from the earlier candidate only in the exported theorem name. Lean proof status is pending formal CI.",
+      "hypotheses": "The proof starts with an eligible semigroup. An eligible semigroup has a positive largest gap. All its gaps occur below twice the genus by the reflection estimate, and the type (A) test places the selected gap at or below half the largest gap.",
+      "nonvacuity": "The submonoid with members 0, 3, 6 and all integers at least 9 is closed under addition, since 3 + 3 = 6 and the other sums of two positive members are at least 9. Its gaps are 1, 2, 4, 5, 7 and 8. At genus 6 and rank 4 its multiplicity is 3, the fourth-largest gap is 4, and twice that gap is 8. It meets the domain bound at equality and has a type (A) failure.",
+      "quantifiers": "Every natural rank of at least four and every natural genus are included. The family size and the binomial sum are evaluated at the same rank and genus. The polynomial assertion holds for each fixed rank.",
+      "scope_and_credit": "Serradilla-Merinero posed the question and proved the linear third-gap precedent. The accompanying mathematical proof extends that argument to fixed ranks of at least four. The displayed inequality is the claim formalized by the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d18c64d82b61e54ebcfaa3b105f38b18ceb5668bf5b8de60011000a0da8fb2e1",
+  "repository": "lean4human/L4H-20261217-205356-48EA-SerradillaMerineroTypeAFailurePolynomialBound",
+  "reviewer_operation": "site-review-m5J_rSomqgybQcL_iRn1CgLs-8_0RWfU859A44as-Og",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The title page identifies José Miguel Serradilla-Merinero, Beyond quasi-ordinarization: swapping the multiplicity for a large gap, arXiv:2612.26281v1, dated 16 December 2026. The primary bilingual reference points to Question 8.2, second clause, p. 18, credits Serradilla-Merinero as proposer and records the question as open as of that date. The three supporting bilingual references match Definition 2.2 and Lemma 2.3(4), pp. 4–5, Proposition 3.3 and the named obstructions, pp. 5–6, and Remark 7.3(1), pp. 17–18. The source supplies the question and the third-gap linear bound. The proposed explicit bound and its general-rank proof are contributions accompanying this target. The stored references, English and Chinese text, and open-question registration agree with the publication request. The revised request uses prose in the source, prior-credit, summary and locator fields and has shortened disclosure roles for the AI-assisted work. The frozen target, source text and Proof.md match the digests in the earlier review that approved the mathematics.",
+  "source_digest": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d",
+  "target_id": "proposition"
+}
