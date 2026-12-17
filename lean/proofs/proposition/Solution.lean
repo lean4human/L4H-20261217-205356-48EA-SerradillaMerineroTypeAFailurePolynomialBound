@@ -22,7 +22,7 @@ private theorem serradillaFailACodes_card (g k : ℕ) :
         rw [Finset.card_powerset, (Finset.mem_powersetCard.mp hH).2]
       _ = _ := by rw [Finset.card_powersetCard, Finset.card_range]
   unfold serradillaFailACodes
-  rw [Finset.card_product, Finset.card_range, Finset.card_sigma]
+  rw [Finset.product_eq_sprod, Finset.card_product, Finset.card_range, Finset.card_sigma]
   exact congrArg (fun n : ℕ => (2 * g) * n)
     (Finset.sum_congr rfl (fun j _ => hfiber j))
 
