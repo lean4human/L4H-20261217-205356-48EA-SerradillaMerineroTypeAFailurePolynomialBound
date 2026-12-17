@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-205356-48EA-SerradillaMerineroTypeAFailurePolynomialBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "35f4a3b2236540b4eaa4ab331a3d2e924c3bc4f6240cc451332b44ca9c940d84",
+      "source": {
+        "revision": "26b39729afa97bceb9fa40f6546531cab8bac199",
+        "path": "README.md",
+        "sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d",
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.2, second clause, p. 18.",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the counting question, identified the first type of obstruction in Proposition 3.3, and obtained a linear upper bound for the third-gap swap in Remark 7.3."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 4$ and every genus $g\\ge 0$, prove that the number $a_k(g)$ of type (A) failures on the natural domain satisfies\n$$\na_k(g)\\le 2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j.\n$$\nIn particular, the count is bounded above by a polynomial in $g$ for each fixed $k$.",
+          "title": "Polynomial bound for type (A) failures of the k-gap swap",
+          "value": "Bound the number of type A failures in the natural domain by an explicit polynomial in genus for each fixed rank of at least four."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $k\\ge 4$ 和每个亏格 $g\\ge 0$，自然定义域内发生 A 型失败的数值半群个数 $a_k(g)$ 满足\n$$\na_k(g)\\le 2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j.\n$$\n因此，固定 $k$ 后，该计数以 $g$ 的一个多项式为上界。",
+          "title": "第 k 大空缺交换的 A 型失败数的多项式上界",
+          "value": "对每个固定且不小于四的空缺排序位置，用亏格的一个显式多项式给出自然定义域内 A 型失败数的上界。"
+        }
+      }
+    }
+  }
 }
