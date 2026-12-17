@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "35f4a3b2236540b4eaa4ab331a3d2e924c3bc4f6240cc451332b44ca9c940d84",
-      "source": {
-        "revision": "26b39729afa97bceb9fa40f6546531cab8bac199",
-        "path": "README.md",
-        "sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d",
-        "authors": [
-          "José Miguel Serradilla-Merinero"
-        ],
-        "locator": "Section 8, Question 8.2, second clause, p. 18.",
-        "prior_credit": "José Miguel Serradilla-Merinero posed the counting question, identified the first type of obstruction in Proposition 3.3, and obtained a linear upper bound for the third-gap swap in Remark 7.3."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $k\\ge 4$ and every genus $g\\ge 0$, prove that the number $a_k(g)$ of type (A) failures on the natural domain satisfies\n$$\na_k(g)\\le 2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j.\n$$\nIn particular, the count is bounded above by a polynomial in $g$ for each fixed $k$.",
@@ -35,7 +23,43 @@
           "title": "第 k 大空缺交换的 A 型失败数的多项式上界",
           "value": "对每个固定且不小于四的空缺排序位置，用亏格的一个显式多项式给出自然定义域内 A 型失败数的上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Genus zero and genus below the rank give empty families. At positive genus equal to the rank, multiplicity one would force genus zero. At genus one greater than the rank, multiplicity two forces all even numbers into the semigroup and prevents this obstruction. Doubling the selected gap may equal the largest gap. An integral positive midpoint is then a gap, and binomial coefficients vanish when the lower index exceeds the upper one.",
+        "correspondence": {
+          "conclusion": "The target bounds the type (A) count by $2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j$. This polynomial has degree one less than the fixed rank. The upper-bound interpretation follows from the linear estimate cited in the source question.",
+          "correspondence": "The frozen Lean file has the SHA-256 specified by the review context and matches both stored file-mode inputs byte for byte. The frozen README matches the stored English title, statement, source and assumptions. The stored Chinese version has the same quantifiers, domain, type (A) condition, overlap rule and displayed bound. The explicit bound is the proposed answer to the source question.",
+          "definitions": "The genus is the finite gap count for a submonoid of the nonnegative integers. The multiplicity is the least positive member. A gap with exactly $k-1$ greater gaps is $F_k$, and the greater gaps are $A_k$. Type (A) is precisely $2F_k\\in A_k$.",
+          "hypotheses": "The bound covers every natural genus and every natural rank $k\\ge4$. Each counted semigroup must have an existing rank $1\\le k\\le g$ and least positive member $m$ satisfying $m+k\\le g+1$. The latter is the paper's $m\\le g-k+1$.",
+          "reviewer": "site-review-m5J_rSomqgybQcL_iRn1CgLs-8_0RWfU859A44as-Og",
+          "scope": "Question 8.2 first asks for a description of semigroups with an entire orbit of valid swaps. Its second clause asks for the type (A) count, which is the scope of both stored statements and the frozen target. The written proof's stronger estimate is a separate result.",
+          "source_statement": "In arXiv:2612.26281v1, p. 18, the second clause of Question 8.2 reads, “Is the number of failures of type (A) polynomial in g for each fixed k, as it is for k = 3 (Remark 7.3)?” The question sets the rank at four or higher and uses the natural domain of the swap."
+        },
+        "dependencies": "Section 2, Definition 2.2 and Lemma 2.3(4) give the semigroup, rank and domain. Proposition 3.3 and the following paragraph give the type (A) condition. Remark 7.3(1) supplies the third-gap precedent. FrozenTarget.lean imports Mathlib and defines the closed proposition. Solution.submission.lean imports Target and exports wishpool_solution with type wishpool_target_prop. Its source follows the finite encoding argument and differs from the earlier candidate only in the exported theorem name. Lean proof status is pending formal CI.",
+        "domains": "All carriers and their gaps are subsets of the nonnegative integers. Genus, multiplicity, rank, binomial indices and counts are natural numbers. The family ranges over the numerical semigroups themselves and counts each eligible semigroup once.",
+        "evidence": {
+          "audit_sha256": "e23149cd3afda88c122e8eae134860dceb208364571180d725a0a21f7f15822f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d18c64d82b61e54ebcfaa3b105f38b18ceb5668bf5b8de60011000a0da8fb2e1"
+        },
+        "nonvacuity": "The submonoid with members 0, 3, 6 and all integers at least 9 is closed under addition, since 3 + 3 = 6 and the other sums of two positive members are at least 9. Its gaps are 1, 2, 4, 5, 7 and 8. At genus 6 and rank 4 its multiplicity is 3, the fourth-largest gap is 4, and twice that gap is 8. It meets the domain bound at equality and has a type (A) failure.",
+        "preparer": "site-publication-26b39729afa97bceb9fa40f6546531cab8bac199",
+        "reviewer": "site-review-m5J_rSomqgybQcL_iRn1CgLs-8_0RWfU859A44as-Og",
+        "source_sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d",
+        "target_digest": "35f4a3b2236540b4eaa4ab331a3d2e924c3bc4f6240cc451332b44ca9c940d84"
+      },
+      "source": {
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.2, second clause, p. 18.",
+        "path": "README.md",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the counting question, identified the first type of obstruction in Proposition 3.3, and obtained a linear upper bound for the third-gap swap in Remark 7.3.",
+        "revision": "26b39729afa97bceb9fa40f6546531cab8bac199",
+        "sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d"
+      },
+      "state": "ready",
+      "target_digest": "35f4a3b2236540b4eaa4ab331a3d2e924c3bc4f6240cc451332b44ca9c940d84"
     }
   }
 }

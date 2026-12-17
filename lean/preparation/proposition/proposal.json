@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup $S$ is an additive submonoid of $\\mathbb N_0$ with finite complement. Its genus $g$ is its number of gaps and its multiplicity $m$ is its least positive element. Write its gaps in decreasing order as $F=F_1>F_2>\\cdots>F_g$. For $1\\le k\\le g$, set $A_k=\\{F_1,\\ldots,F_{k-1}\\}$ and $T_k(S)=(S\\setminus\\{m\\})\\cup\\{F_k\\}$. The natural domain requires $m\\le g-k+1$, equivalently $F_k>m$. A type (A) failure means $2F_k\\in A_k$. Each semigroup satisfying this condition is counted once, even if it also has a type (B) failure. An empty family has count zero. Use $\\binom{n}{j}=0$ for $j>n$.",
+      "id": "type-a-eligibility-and-count",
+      "lean_fragment": "/-- The complement of the additive submonoid in the nonnegative integers. -/\ndef serradillaGaps (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | n ∉ S}\n\n/-- The gaps strictly larger than the cutoff gap. -/\ndef serradillaLargerGaps (S : AddSubmonoid ℕ) (f : ℕ) : Set ℕ :=\n  {n | f < n ∧ n ∈ serradillaGaps S}\n\n/-- A gap has rank k in decreasing order if exactly k minus one gaps are larger. -/\ndef serradillaIsKthGap (S : AddSubmonoid ℕ) (k f : ℕ) : Prop :=\n  f ∈ serradillaGaps S ∧ (serradillaLargerGaps S f).ncard + 1 = k\n\n/-- On the natural domain, the multiplicity satisfies m + k ≤ g + 1. -/\ndef serradillaNaturalDomain (g k : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  1 ≤ k ∧ k ≤ g ∧\n    ∃ m : ℕ, IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m ∧ m + k ≤ g + 1\n\n/-- Type (A) fails when twice the k-th gap is among the preceding gaps. -/\ndef serradillaFailAEligible (g k : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  ((serradillaGaps S).Finite ∧ (serradillaGaps S).ncard = g) ∧\n    serradillaNaturalDomain g k S ∧\n    ∃ f : ℕ, serradillaIsKthGap S k f ∧ 2 * f ∈ serradillaLargerGaps S f\n\n/-- The number of genus g numerical semigroups on the natural domain with a type (A) failure. -/\nnoncomputable def serradillaFailACount (g k : ℕ) : ℕ :=\n  Set.ncard {S : AddSubmonoid ℕ | serradillaFailAEligible g k S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k\\ge 4$ and every genus $g\\ge 0$, prove that the number $a_k(g)$ of type (A) failures on the natural domain satisfies\n$$\na_k(g)\\le 2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j.\n$$\nIn particular, the count is bounded above by a polynomial in $g$ for each fixed $k$.",
+      "id": "fixed-rank-polynomial-bound",
+      "lean_fragment": "/-- A polynomial upper bound answering Question 8.2, second clause, in arXiv:2612.26281v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 4 ≤ k → ∀ g : ℕ,\n    serradillaFailACount g k ≤\n      (2 * g) * Finset.sum (Finset.range (k - 1)) (fun j => (2 * g).choose j * 2 ^ j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26b39729afa97bceb9fa40f6546531cab8bac199",
+  "reading": {
+    "en": {
+      "contribution": "The statement gives an explicit polynomial upper bound in the genus for the number of numerical semigroups with this obstruction on the natural domain of the swap. The proof encodes each semigroup by its largest gap, the other gaps above half that value, and the subset obtained by reflecting its positive members below the halfway point.",
+      "credit": "José Miguel Serradilla-Merinero introduced the swap, identified the type A obstruction in Proposition 3.3, and posed the counting question. The reflection argument in the accompanying proof extends his third-gap argument in Remark 7.3.",
+      "motivation": "Serradilla-Merinero obtained a linear upper bound for failures caused by doubling the third-largest gap. The second part of Question 8.2 asks whether a polynomial upper bound exists for every fixed rank of at least four.",
+      "statement": "For each integer $k\\ge 4$ and every genus $g\\ge 0$, prove that the number $a_k(g)$ of type (A) failures on the natural domain satisfies\n$$\na_k(g)\\le 2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j.\n$$\nIn particular, the count is bounded above by a polynomial in $g$ for each fixed $k$.",
+      "title": "Polynomial bound for type (A) failures of the k-gap swap"
+    },
+    "zh": {
+      "contribution": "该命题给出了自然定义域内发生 A 型失败的数值半群计数关于亏格的显式多项式上界。证明用最大空缺、严格大于其一半的其余空缺，以及由严格低于中点的正元素经反射得到的子集来唯一确定半群。",
+      "credit": "José Miguel Serradilla-Merinero 提出了这一交换，在命题 3.3 中给出了 A 型障碍，并提出了这个计数问题。随附证明中的反射论证推广了他在注 7.3 中对第三大空缺的论证。",
+      "motivation": "Serradilla-Merinero 给出了第三大空缺的两倍引起的 A 型失败数的线性上界。问题 8.2 的第二问询问，当空缺的降序名次固定且至少为四时，是否仍有关于亏格的多项式上界。",
+      "statement": "证明对每个整数 $k\\ge 4$ 和每个亏格 $g\\ge 0$，自然定义域内发生 A 型失败的数值半群个数 $a_k(g)$ 满足\n$$\na_k(g)\\le 2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j.\n$$\n因此，固定 $k$ 后，该计数以 $g$ 的一个多项式为上界。",
+      "title": "第 k 大空缺交换的 A 型失败数的多项式上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-205356-48EA-SerradillaMerineroTypeAFailurePolynomialBound",
+  "review_scope": {
+    "boundary_cases": "Genus zero and genus below the rank give empty families. At positive genus equal to the rank, multiplicity one would force genus zero. At genus one greater than the rank, multiplicity two forces all even numbers into the semigroup and prevents this obstruction. Doubling the selected gap may equal the largest gap. An integral positive midpoint is then a gap, and binomial coefficients vanish when the lower index exceeds the upper one.",
+    "correspondence": {
+      "conclusion": "The target bounds the type (A) count by $2g\\sum_{j=0}^{k-2}\\binom{2g}{j}2^j$. This polynomial has degree one less than the fixed rank. The upper-bound interpretation follows from the linear estimate cited in the source question.",
+      "correspondence": "The frozen Lean file has the SHA-256 specified by the review context and matches both stored file-mode inputs byte for byte. The frozen README matches the stored English title, statement, source and assumptions. The stored Chinese version has the same quantifiers, domain, type (A) condition, overlap rule and displayed bound. The explicit bound is the proposed answer to the source question.",
+      "definitions": "The genus is the finite gap count for a submonoid of the nonnegative integers. The multiplicity is the least positive member. A gap with exactly $k-1$ greater gaps is $F_k$, and the greater gaps are $A_k$. Type (A) is precisely $2F_k\\in A_k$.",
+      "hypotheses": "The bound covers every natural genus and every natural rank $k\\ge4$. Each counted semigroup must have an existing rank $1\\le k\\le g$ and least positive member $m$ satisfying $m+k\\le g+1$. The latter is the paper's $m\\le g-k+1$.",
+      "reviewer": "site-review-m5J_rSomqgybQcL_iRn1CgLs-8_0RWfU859A44as-Og",
+      "scope": "Question 8.2 first asks for a description of semigroups with an entire orbit of valid swaps. Its second clause asks for the type (A) count, which is the scope of both stored statements and the frozen target. The written proof's stronger estimate is a separate result.",
+      "source_statement": "In arXiv:2612.26281v1, p. 18, the second clause of Question 8.2 reads, “Is the number of failures of type (A) polynomial in g for each fixed k, as it is for k = 3 (Remark 7.3)?” The question sets the rank at four or higher and uses the natural domain of the swap."
+    },
+    "dependencies": "Section 2, Definition 2.2 and Lemma 2.3(4) give the semigroup, rank and domain. Proposition 3.3 and the following paragraph give the type (A) condition. Remark 7.3(1) supplies the third-gap precedent. FrozenTarget.lean imports Mathlib and defines the closed proposition. Solution.submission.lean imports Target and exports wishpool_solution with type wishpool_target_prop. Its source follows the finite encoding argument and differs from the earlier candidate only in the exported theorem name. Lean proof status is pending formal CI.",
+    "domains": "All carriers and their gaps are subsets of the nonnegative integers. Genus, multiplicity, rank, binomial indices and counts are natural numbers. The family ranges over the numerical semigroups themselves and counts each eligible semigroup once.",
+    "nonvacuity": "The submonoid with members 0, 3, 6 and all integers at least 9 is closed under addition, since 3 + 3 = 6 and the other sums of two positive members are at least 9. Its gaps are 1, 2, 4, 5, 7 and 8. At genus 6 and rank 4 its multiplicity is 3, the fourth-largest gap is 4, and twice that gap is 8. It meets the domain bound at equality and has a type (A) failure.",
+    "preparer": "site-publication-26b39729afa97bceb9fa40f6546531cab8bac199",
+    "reviewer": "site-review-m5J_rSomqgybQcL_iRn1CgLs-8_0RWfU859A44as-Og",
+    "source_sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d",
+    "target_digest": "35f4a3b2236540b4eaa4ab331a3d2e924c3bc4f6240cc451332b44ca9c940d84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Miguel Serradilla-Merinero"
+    ],
+    "locator": "Section 8, Question 8.2, second clause, p. 18.",
+    "path": "README.md",
+    "prior_credit": "José Miguel Serradilla-Merinero posed the counting question, identified the first type of obstruction in Proposition 3.3, and obtained a linear upper bound for the third-gap swap in Remark 7.3.",
+    "revision": "26b39729afa97bceb9fa40f6546531cab8bac199",
+    "sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d"
+  },
+  "source_digest": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d",
+  "sources": {
+    "README.md": {
+      "sha256": "4a58fdf824a50a3fda9bf9c1d91e6eeac8a9967320bfe8a11f4521d205369a3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The complement of the additive submonoid in the nonnegative integers. -/\ndef serradillaGaps (S : AddSubmonoid ℕ) : Set ℕ :=\n  {n | n ∉ S}\n\n/-- The gaps strictly larger than the cutoff gap. -/\ndef serradillaLargerGaps (S : AddSubmonoid ℕ) (f : ℕ) : Set ℕ :=\n  {n | f < n ∧ n ∈ serradillaGaps S}\n\n/-- A gap has rank k in decreasing order if exactly k minus one gaps are larger. -/\ndef serradillaIsKthGap (S : AddSubmonoid ℕ) (k f : ℕ) : Prop :=\n  f ∈ serradillaGaps S ∧ (serradillaLargerGaps S f).ncard + 1 = k\n\n/-- On the natural domain, the multiplicity satisfies m + k ≤ g + 1. -/\ndef serradillaNaturalDomain (g k : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  1 ≤ k ∧ k ≤ g ∧\n    ∃ m : ℕ, IsLeast {n : ℕ | 0 < n ∧ n ∈ S} m ∧ m + k ≤ g + 1\n\n/-- Type (A) fails when twice the k-th gap is among the preceding gaps. -/\ndef serradillaFailAEligible (g k : ℕ) (S : AddSubmonoid ℕ) : Prop :=\n  ((serradillaGaps S).Finite ∧ (serradillaGaps S).ncard = g) ∧\n    serradillaNaturalDomain g k S ∧\n    ∃ f : ℕ, serradillaIsKthGap S k f ∧ 2 * f ∈ serradillaLargerGaps S f\n\n/-- The number of genus g numerical semigroups on the natural domain with a type (A) failure. -/\nnoncomputable def serradillaFailACount (g k : ℕ) : ℕ :=\n  Set.ncard {S : AddSubmonoid ℕ | serradillaFailAEligible g k S}\n\n/-- A polynomial upper bound answering Question 8.2, second clause, in arXiv:2612.26281v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 4 ≤ k → ∀ g : ℕ,\n    serradillaFailACount g k ≤\n      (2 * g) * Finset.sum (Finset.range (k - 1)) (fun j => (2 * g).choose j * 2 ^ j)\n",
+    "state": "preparing",
+    "target_digest": "35f4a3b2236540b4eaa4ab331a3d2e924c3bc4f6240cc451332b44ca9c940d84"
+  },
+  "target_id": "proposition"
+}
